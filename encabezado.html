@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienvenido a la Radio</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+            background: linear-gradient(to right, #2c3e50, #4ca1af);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            position: relative;
+        }
+        .header {
+            white-space: nowrap;
+            animation: slide 10s linear infinite, scaleEffect 2s infinite alternate;
+            font-size: 2.5em; /* Tamaño de fuente reducido */
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            color: transparent;
+            background-image: linear-gradient(90deg, #ff416c, #ff4b2b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            margin-bottom: 20px;
+        }
+        @keyframes slide {
+            0% { transform: translateX(100%); }
+            50% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+        @keyframes scaleEffect {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); } /* Escalado ligero */
+        }
+        .radio-icon {
+            font-size: 1.5em;
+            display: inline-block;
+            margin: 0 10px;
+        }
+        .link-button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.5em;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        .link-button:hover {
+            background-color: #0056b3;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <span class="radio-icon">📻</span>
+        Bienvenido a la Radio la Mejor Entonación
+        <span class="radio-icon">📻</span>
+    </div>
+    <a href="pagina.html" class="link-button">Ir a la Página</a>
+</body>
+</html>

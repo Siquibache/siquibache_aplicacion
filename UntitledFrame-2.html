@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Proyecto Radio</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #2c3e50, #4ca1af);
+            color: #e0e0e0;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+        h1 {
+            color: #00ffcc;
+            font-size: 3em;
+            opacity: 0;
+            transform: scale(0.5);
+            transition: opacity 1s ease, transform 1s ease;
+            z-index: 2;
+        }
+        .explosion {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            background: rgba(255, 0, 0, 0.6);
+            border-radius: 50%;
+            transform: scale(0);
+            animation: explode 1s forwards;
+            z-index: 1;
+        }
+        @keyframes explode {
+            0% {
+                transform: scale(0);
+            }
+            50% {
+                transform: scale(1.5);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        .speakers {
+            display: none;
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 2;
+        }
+        .speaker {
+            width: 60px;
+            height: 60px;
+            background: #00bcd4;
+            border-radius: 50%;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            animation: pop 0.5s forwards;
+        }
+        @keyframes pop {
+            0% {
+                transform: scale(0);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        #radio-display {
+            background: #333;
+            color: #fff;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-size: 1.5em;
+            z-index: 2;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.5em;
+            margin: 5px;
+            transition: background-color 0.3s, transform 0.3s;
+            z-index: 2;
+        }
+        button:hover {
+            background-color: #0056b3;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+        <div class="header">
+        <span class="radio-icon">📻</span>
+        Radio la Mejor Entonación
+        <span class="radio-icon">📻</span>
+    </div>
+    <div>
+        <button id="power">⏻</button>
+        <button id="volDown">🔉</button>
+        <button id="volUp">🔊</button>
+        <button id="prevStation">⏮</button>
+        <button id="nextStation">⏭</button>
+    </div>
+
+    <script>
+  
+
+        function updateDisplay() {
+            document.getElementById('radio-display').textContent =
+                (isOn ? "ON" : "OFF") + " | FM " + frequency.toFixed(1) + " MHz | Vol: " + volume;
+        }
+
+        window.onload = function() {
+            document.querySelector('.speakers').style.display = 'flex';
+            document.querySelector('h1').style.opacity = '1';
+            document.querySelector('h1').style.transform = 'scale(1)';
+
+            // Mostrar la explosión con efecto
+            document.querySelector('.explosion').style.animation = 'explode 1s forwards';
+            updateDisplay(); // Inicializa la pantalla
+        }
+
+        document.getElementById('power').onclick = function() {
+            isOn = !isOn;
+            updateDisplay();
+        };
+
+        document.getElementById('volDown').onclick = function() {
+            if (isOn && volume > 0) {
+                volume--;
+                updateDisplay();
+            }
+        };
+
+        document.getElementById('volUp').onclick = function() {
+            if (isOn && volume < 100) {
+                volume++;
+                updateDisplay();
+            }
+        };
+
+        document.getElementById('prevStation').onclick = function() {
+            if (isOn) {
+                frequency = (frequency - 0.1 < 87.5) ? 108.0 : frequency - 0.1;
+                updateDisplay();
+            }
+        };
+
+        document.getElementById('nextStation').onclick = function() {
+            if (isOn) {
+                frequency = (frequency + 0.1 > 108.0) ? 87.5 : frequency + 0.1;
+                updateDisplay();
+            }
+        };
+    </script>
+</body>
+</html>

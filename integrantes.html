@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Proyecto Radio</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #2c3e50, #4ca1af);
+            color: #e0e0e0;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+        h1 {
+            color: #00bcd4;
+        }
+        .member {
+            font-size: 1.5em;
+            margin: 10px 0;
+        }
+        #display {
+            background: #333;
+            color: #fff;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-size: 1.2em;
+        }
+        button {
+            background: #00bcd4;
+            color: #1a1a1a;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+            transition: background 0.3s;
+            font-size: 1.5em;
+        }
+        button:hover {
+            background: #00cc99;
+        }
+        .container {
+            display: inline-block;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            background: rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <h1>📻 Proyecto Radio</h1>
+    <div class="container">
+        <div class="member">🚀 Jeremy Santos</div>
+        <div class="member">🚀 Eduardo Siquibachez</div>
+        <div class="member">🚀 Raul Toca</div>
+        <div class="member">🚀 Nataly Valdez</div>
+        <div class="member">🚀 William Xolop</div>
+        <div id="display">ON | FM 90.5 MHz | Vol: 10</div>
+        <div>
+            <button id="power">⏻</button>
+            <button id="volDown">🔉</button>
+            <button id="volUp">🔊</button>
+            <button id="prevStation">⏮</button>
+            <button id="nextStation">⏭</button>
+        </div>
+        <br />
+        <p><a href="index.html">Menu</a></p>
+    </div>
+
+    <script>
+
+
+        function updateDisplay() {
+            document.getElementById('display').textContent =
+                (isOn ? "ON" : "OFF") + " | FM " + frequency.toFixed(1) + " MHz | Vol: " + volume;
+        }
+
+        document.getElementById('power').onclick = function() {
+            isOn = !isOn;
+            updateDisplay();
+        };
+
+        document.getElementById('volDown').onclick = function() {
+            if (isOn && volume > 0) {
+                volume--;
+                updateDisplay();
+            }
+        };
+
+        document.getElementById('volUp').onclick = function() {
+            if (isOn && volume < 100) {
+                volume++;
+                updateDisplay();
+            }
+        };
+
+        document.getElementById('prevStation').onclick = function() {
+            if (isOn) {
+                frequency = (frequency - 0.1 < 87.5) ? 108.0 : frequency - 0.1;
+                updateDisplay();
+            }
+        };
+
+        document.getElementById('nextStation').onclick = function() {
+            if (isOn) {
+                frequency = (frequency + 0.1 > 108.0) ? 87.5 : frequency + 0.1;
+                updateDisplay();
+            }
+        };
+
+        updateDisplay(); // Inicializa la pantalla
+    </script>
+</body>
+</html>
